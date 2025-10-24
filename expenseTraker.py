@@ -1,5 +1,8 @@
 from datetime import datetime
 import json
+
+
+
 def get_time():
     now=datetime.now()
     return now.strftime("%Y-%m-%d %H:%M:%S")
@@ -53,22 +56,50 @@ while True:
     print("   1 for add income \n   2 for add cost\n   3 for see your history\n   other for close ")
     choice=input("enter your choice:")
 
-    if choice=='1':
-        income_value=int(input("enter the Income value "))
+    # if choice=='1':
+    #     income_value=int(input("enter the Income value "))
+    #     income_note=input( "description note:").strip()
+    #     if income_note in transaction.keys():
+    #         transaction[income_note].append((income_value,get_time()))
+    #     else:
+    #         transaction[income_note]=[(income_value,get_time())]
+    #     print(f'\n{"current balance:":15}{get_total()}')
+    # elif choice=='2':
+    #     cost_value=-int(input("enter the cost value"))
+    #     cost_note=input("description note").strip()
+    #     if cost_note in transaction.keys():
+    #         transaction[cost_note].append((cost_value,get_time()))
+    #     else:
+    #         transaction[cost_note]=[(cost_value,get_time())]
+    #     print(f'\n{"CURRENT BALANCE:":15}{get_total()}')
+    if choice == '1':
+        try:
+            income_value = int(input("Enter the Income value: "))
+        except ValueError:
+            print("❌ Invalid number. Please enter a valid amount.")
+            continue
         income_note=input( "description note:").strip()
         if income_note in transaction.keys():
             transaction[income_note].append((income_value,get_time()))
         else:
             transaction[income_note]=[(income_value,get_time())]
         print(f'\n{"current balance:":15}{get_total()}')
-    elif choice=='2':
-        cost_value=-int(input("enter the cost value"))
-        cost_note=input("description note").strip()
+
+    elif choice == '2':
+        try:
+            cost_value = -int(input("Enter the cost value: "))
+        except ValueError:
+            print("❌ Invalid number. Please enter a valid amount.")
+            continue
+
+        cost_note=input("description note:").strip()
         if cost_note in transaction.keys():
             transaction[cost_note].append((cost_value,get_time()))
         else:
             transaction[cost_note]=[(cost_value,get_time())]
         print(f'\n{"CURRENT BALANCE:":15}{get_total()}')
+    
+
     elif choice=='3':
         print("\n EXPENSE HISTORY")
         print(f'{"VALUE":<20}{"MONEY":<10}{"TIME":^21}')
@@ -84,6 +115,7 @@ while True:
         break
     
 save_expense()
+
 
 
 
